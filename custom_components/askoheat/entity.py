@@ -53,6 +53,7 @@ class AskoheatBaseEntity[D: AskoheatEntityDescription[Any, Any]](Entity):
             if via_device_id is None:
                 via_device_id = entry.runtime_data.parent_device_id
 
+        via_device = {"via_device_id": via_device_id} if via_device_id is not None else {}
         self._attr_device_info = DeviceInfo(
             identifiers={(entry.domain, device_identifier)},
             translation_key=entity_description.device_key,
@@ -62,10 +63,8 @@ class AskoheatBaseEntity[D: AskoheatEntityDescription[Any, Any]](Entity):
             sw_version=entry.runtime_data.device_info.software_version,
             hw_version=entry.runtime_data.device_info.hardwareware_version,
             serial_number=entry.runtime_data.device_info.serial_number,
+            **via_device,
         )
-
-        if via_device_id is not None:
-            self._attr_device_info["via_device_id"] = via_device_id
 
         self.entity_description = entity_description
         self.translation_key = (
