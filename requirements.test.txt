@@ -8,4 +8,9 @@ respx
 aiodns>=3.5.0
 pycares>=5.2.1,<6
 
+# Home Assistant only pins habluetooth as a bluetooth component requirement, so
+# pip would pick the latest, which no longer provides habluetooth.util.recover_adapter
+# (patched by pytest-homeassistant-custom-component). Match HA's package_constraints.txt.
+habluetooth==6.26.5
+
 async-timeout
