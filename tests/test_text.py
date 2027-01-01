@@ -4,9 +4,6 @@ from typing import Any
 
 import pytest
 from homeassistant.core import HomeAssistant
-from pymodbus.pdu.register_message import (
-    ReadHoldingRegistersResponse,
-)
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.askoheat.api_conf_desc import CONF_REGISTER_BLOCK_DESCRIPTOR
@@ -15,6 +12,9 @@ from custom_components.askoheat.model import (
     AskoheatTextEntityDescription,
 )
 
+from .responses import (
+    ReadHoldingRegistersResponse,
+)
 from .testdata import (
     config_register_values,
     fill_test_data,

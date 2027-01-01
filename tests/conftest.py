@@ -6,10 +6,6 @@ from unittest import mock
 import pytest
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import HomeAssistant
-from pymodbus.pdu.register_message import (
-    ReadHoldingRegistersResponse,
-    ReadInputRegistersResponse,
-)
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.askoheat import AskoheatModbusApiClient, data
@@ -34,6 +30,11 @@ from custom_components.askoheat.coordinator import (
     AskoheatEMADataUpdateCoordinator,
     AskoheatOperationDataUpdateCoordinator,
     AskoheatParameterDataUpdateCoordinator,
+)
+
+from .responses import (
+    ReadHoldingRegistersResponse,
+    ReadInputRegistersResponse,
 )
 
 HOST = "192.199.1.2"

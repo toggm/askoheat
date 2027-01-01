@@ -12,10 +12,6 @@ import pytest
 from homeassistant.const import UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
-from pymodbus.pdu.register_message import (
-    ReadHoldingRegistersResponse,
-    ReadInputRegistersResponse,
-)
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.askoheat.api_conf_desc import CONF_REGISTER_BLOCK_DESCRIPTOR
@@ -35,6 +31,10 @@ from custom_components.askoheat.model import (
     AskoheatSensorEntityDescription,
 )
 
+from .responses import (
+    ReadHoldingRegistersResponse,
+    ReadInputRegistersResponse,
+)
 from .testdata import (
     config_register_values,
     data_register_values,
