@@ -42,7 +42,7 @@ from custom_components.askoheat.data import AskoheatDataBlock
 if TYPE_CHECKING:
     from collections.abc import Callable, Coroutine, Sequence
 
-    from pymodbus.pdu import ModbusPDU
+    from pymodbus.pdu import ModbusPdu
 
 
 class AskoheatModbusApiClientError(HomeAssistantError):
@@ -216,7 +216,7 @@ class AskoheatModbusApiClient:
 
     async def __async_read_input_registers_data(
         self, address: int, count: int
-    ) -> ModbusPDU:
+    ) -> ModbusPdu:
         """Read holding registers through modbus."""
         if not self._client.connected:
             msg = "not_connected"
@@ -237,7 +237,7 @@ class AskoheatModbusApiClient:
 
     async def __async_read_holding_registers_data(
         self, address: int, count: int
-    ) -> ModbusPDU:
+    ) -> ModbusPdu:
         """Read input registers through modbus."""
         if not self._client.connected:
             msg = "not_connected"
@@ -306,7 +306,7 @@ class AskoheatModbusApiClient:
         return cast("list[int]", result)
 
     def __map_data(
-        self, descr: RegisterBlockDescriptor, data: ModbusPDU
+        self, descr: RegisterBlockDescriptor, data: ModbusPdu
     ) -> AskoheatDataBlock:
         binary_sensors = {
             k: v
@@ -374,7 +374,7 @@ class AskoheatModbusApiClient:
 
 
 def _read_register_input(  # noqa: PLR0912
-    data: ModbusPDU, desc: RegisterInputDescriptor
+    data: ModbusPdu, desc: RegisterInputDescriptor
 ) -> Any:
     result: Any = None
     match desc:
@@ -438,7 +438,7 @@ def _read_register_input(  # noqa: PLR0912
 
 
 def _read_register_boolean_input(
-    data: ModbusPDU, desc: RegisterInputDescriptor
+    data: ModbusPdu, desc: RegisterInputDescriptor
 ) -> bool | None:
     result = _read_register_input(data, desc)
     if isinstance(result, bool):
@@ -457,7 +457,7 @@ def _read_register_boolean_input(
 
 
 def _read_register_number_input(
-    data: ModbusPDU, desc: RegisterInputDescriptor
+    data: ModbusPdu, desc: RegisterInputDescriptor
 ) -> int | float | None:
     result = _read_register_input(data, desc)
     if isinstance(result, int | float):
@@ -473,7 +473,7 @@ def _read_register_number_input(
 
 
 def _read_register_string_input(
-    data: ModbusPDU, desc: RegisterInputDescriptor
+    data: ModbusPdu, desc: RegisterInputDescriptor
 ) -> str | None:
     result = _read_register_input(data, desc)
     if isinstance(result, str):
@@ -489,7 +489,7 @@ def _read_register_string_input(
 
 
 def _read_register_time_input(
-    data: ModbusPDU, desc: RegisterInputDescriptor
+    data: ModbusPdu, desc: RegisterInputDescriptor
 ) -> time | None:
     result = _read_register_input(data, desc)
     if isinstance(result, time):
@@ -505,7 +505,7 @@ def _read_register_time_input(
 
 
 def _read_register_enum_input(
-    data: ModbusPDU, desc: RegisterInputDescriptor
+    data: ModbusPdu, desc: RegisterInputDescriptor
 ) -> ReprEnum | None:
     result = _read_register_input(data, desc)
     if isinstance(result, ReprEnum):

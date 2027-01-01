@@ -3,14 +3,14 @@
 import pytest
 import respx
 from homeassistant.core import HomeAssistant
-from pymodbus.pdu.register_message import (
-    ReadInputRegistersResponse,
-)
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.askoheat.const import EMA_STATUS_REGISTER
 from tests.conftest import HOST
 
+from .responses import (
+    ReadInputRegistersResponse,
+)
 from .testdata import (
     ema_register_values,
 )

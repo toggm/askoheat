@@ -724,7 +724,7 @@
         "modbus_master": {
             "name": "Askoheat+ Modbus Master Einheit"
         },
-        "heat_pump_control_unit": {
+        "heatpump_control_unit": {
             "name": "Wärmepumpen Steuerungs-Einheit"
         },
         "analog_input_control_unit": {
