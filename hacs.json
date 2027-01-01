@@ -3,5 +3,7 @@
     "hide_default_branch": true,
     "homeassistant": "2026.8.3",
     "render_readme": true,
+    "zip_release": true,
+    "filename": "askoheat.zip",
     "hacs": "2.0.5"
 }
